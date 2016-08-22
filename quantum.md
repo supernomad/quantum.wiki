@@ -1,4 +1,3 @@
-# quantum
 - [Use cases](https://github.com/Supernomad/quantum/wiki/Use-cases)
 - [Theory of operation](https://github.com/Supernomad/quantum/wiki/Theory-of-operation)
 - [Configuration](https://github.com/Supernomad/quantum/wiki/Configuration)
