@@ -2,9 +2,10 @@
 - [Use cases](https://github.com/Supernomad/quantum/wiki/Use-cases)
 - [Theory of operation](https://github.com/Supernomad/quantum/wiki/Theory-of-operation)
 - [Configuration](https://github.com/Supernomad/quantum/wiki/Configuration)
-- [Example: Multiple cloud regions](https://github.com/Supernomad/quantum/wiki/Example:-Multiple-cloud-regions)
-- [Example: Multiple cloud regions and a private co location](https://github.com/Supernomad/quantum/wiki/Example:-Multiple-cloud-regions-and-a-private-co-location)
-- [Example: Single cloud region](https://github.com/Supernomad/quantum/wiki/Example:-Single-cloud-region)
+- Examples:
+  - [Multiple cloud regions](https://github.com/Supernomad/quantum/wiki/Example:-Multiple-cloud-regions)
+  - [Multiple cloud regions and a private co location](https://github.com/Supernomad/quantum/wiki/Example:-Multiple-cloud-regions-and-a-private-co-location)
+  - [Single cloud region](https://github.com/Supernomad/quantum/wiki/Example:-Single-cloud-region)
 
 ## Why quantum?
 `quantum` is designed to be a simple lightweight tool to do a specific job. It is meant to serve the purpose of allowing operators to not only build a global private network but to trust it. This is accomplished using state of the art standardized encryption methodologies, coupled with rock solid routing algorithms. 
