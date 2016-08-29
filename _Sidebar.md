@@ -1,5 +1,3 @@
-[[Home]]
-
-[[Configuration]]
-
-[[Use cases]]
+[[Home]]  
+[[Configuration]]  
+[[Use cases]]  
