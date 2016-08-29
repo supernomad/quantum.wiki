@@ -1,3 +1,5 @@
 [[Home]]
+
 [[Configuration]]
+
 [[Use cases]]
