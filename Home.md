@@ -1,16 +1,28 @@
-# quantum
-- [Use cases](https://github.com/Supernomad/quantum/wiki/Use-cases)
-- [Theory of operation](https://github.com/Supernomad/quantum/wiki/Theory-of-operation)
-- [Configuration](https://github.com/Supernomad/quantum/wiki/Configuration)
-- Examples:
-  - [Multiple cloud regions](https://github.com/Supernomad/quantum/wiki/Example:-Multiple-cloud-regions)
-  - [Multiple cloud regions and a private co location](https://github.com/Supernomad/quantum/wiki/Example:-Multiple-cloud-regions-and-a-private-co-location)
-  - [Single cloud region](https://github.com/Supernomad/quantum/wiki/Example:-Single-cloud-region)
+# What is quantum?
+`quantum` is a software defined network device, designed to create a seamless private network between servers running on any provider or in any on premises installation.
 
-## What is quantum?
-`quantum` is a software defined network device, designed to create a seamless private network between servers. This network is only be reachable by servers which have been granted access to the data store backend which `quantum` relies on. 
+### Features
+- Peer to peer operation.
+  - Minimizing any possible bottlenecks and maximizing possible throughput.
+- Fully end to end encrypted networking.
+  - Using state of the art standardized encryption.
+  - Each bi-directional link has a unique symetric encryption key using [ECDHE](https://en.wikipedia.org/wiki/Elliptic_curve_Diffie%E2%80%93Hellman) and [Curve25519](https://en.wikipedia.org/wiki/Curve25519).
+  - Each packet is encrypted using [AES-256 GCM](http://csrc.nist.gov/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf), guaranteeing not only confidentiality but authenticity and integrity.
+- Internal stats aggregation and push framework.
+  - Allowing for a real-time view of network traffic flowing through the `quantum` network.
+  - Stats include per link aggregation, allowing for mapping traffic between specific nodes.
+  - These stats can be pushed from `quantum` to a myriad of different stats sinks.
+- Support for using multiple backend datastore technologies.
+  - Both [consul](https://consul.io) and [etcd](https://github.com/coreos/etcd) are currently supported.
+- WAN support is a first class citizen.
+  - `quantum` is designed specifically to handle large clusters which are situated around the world.
+- Simple tiered hierarchical configuration interface.
+  - Configuration can be supplied in one of four ways, cli arguments, environment variables, configuration file entries, or defaults.
+  - Cli arguments override environment variables, configuration file entries, and defaults.
+  - Environment variables override configuration file entries, and defaults.
+  - Configuration file entries override defaults.
 
-## What is quantum not?
+# What is quantum not?
 `quantum` is not:
 
 - A service discovery mechanism by itself.
@@ -20,7 +32,7 @@
 - A means to escape a locked down firewall
   - `quantum` is designed using peer to peer operation which inherently defeats the purpose of escaping a firewall.
 
-## Why quantum?
+# Why quantum?
 `quantum` is designed to be a simple lightweight tool to do a specific job. It is meant to serve the purpose of allowing operators to not only build a global private network but to trust it. This is accomplished using state of the art standardized encryption methodologies, coupled with rock solid routing algorithms. 
 
 Operators should look at `quantum` when they need a tool to solve network issues between servers running in different cloud providers and private datacenters around the world. 
