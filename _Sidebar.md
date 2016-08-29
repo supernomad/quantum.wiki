@@ -1,4 +1,9 @@
 [[Home]]  
+[[Getting Started]]  
 [[Configuration]]  
-[[Use cases]]  
-[[Theory of operation]]  
+[[Use Cases]]  
+[[Operational Theory]]  
+**Examples:**  
+[[Single cloud region]]  
+[[Multiple cloud regions]]  
+[[Multiple cloud regions and a private co location]]  
