@@ -200,3 +200,95 @@ The TLS client key file to use for client verification by the backend datastore.
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | `""` |
+
+### DTLS
+The dtls configuration options manage how `quantum` interacts with the rest of the cluster when using the dtls backend network.
+
+#### DTLS Skip Verification
+Disable DTLS verification of remote nodes in the `quantum` cluster.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-dtsv` | `--dtls-skip-verify` | `QUANTUM_DTLS_SKIP_VERIFY` | `dtls-skip-verify` | `false` |
+
+#### DTLS CA Certificate
+The DTLS ca certificate file to use for verification of remote nodes in the `quantum` cluster.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-dtca` | `--dtls-ca-cert` | `QUANTUM_DTLS_CA_CERT` | `dtls-ca-cert` | `""` |
+
+#### DTLS Client Certificate
+The DTLS client certificate file to use for verification by the remote nodes in the `quantum` cluster.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-dtc` | `--dtls-cert` | `QUANTUM_DTLS_CERT` | `dtls-cert` | `""` |
+
+#### DTLS Client Key
+The DTLS client key file to use for verification by the remote nodes in the `quantum` cluster.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-dtk` | `--dtls-key` | `QUANTUM_DTLS_KEY` | `dtls-key` | `""` |
+
+### Stats
+The stats configuration options manage how `quantum` exposes its internal metrics for consumption via the built in rest api.
+
+#### Stats Route
+The rest api route to expose the internal metrics on.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-sr` | `--stats-route` | `QUANTUM_STATS_ROUTE` | `stats-route` | `"/stats"` |
+
+#### Stats Address
+The rest api route to expose the internal metrics on.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-sa` | `--stats-address` | `QUANTUM_STATS_ADDRESS` | `stats-address` | `"0.0.0.0"` |
+
+#### Stats Port
+The rest api route to expose the internal metrics on.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-sp` | `--stats-port` | `QUANTUM_STATS_PORT` | `stats-port` | `1099` |
+
+### Network
+The network configuration options manage how the initial `quantum` cluster is configured. These options are ignored after the first instance is started within a cluster, and the values are stored within the key/value datastore.
+
+#### Network Subnet
+The network subnet, CIDR notation, to use for all of the nodes within the `quantum` cluster.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-nw` | `--network` | `QUANTUM_NETWORK` | `network` | `10.99.0.0/16` |
+
+#### Network Static Range
+The network subnet, CIDR notation, for `quantum` to ignore when setting DHCP assigned addresses. This should be set to a range that will encapsulate all nodes with a statically defined `quantum` IP address.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-nr` | `--network-static-range` | `QUANTUM_NETWORK_STATIC_RANGE` | `network-static-range` | `10.99.0.0/23` |
+
+#### Network Backend
+The network backend for the cluster to use for communication over the WAN.
+
+##### Available backends
+- udp
+  - A standard UDP based backend.
+- dtls
+  - A OpenSSL based DTLS encrypted backend.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-nb` | `--network-backend` | `QUANTUM_NETWORK_BACKEND` | `network-backend` | `"udp"` |
+
+#### Network Lease Time
+The amount of time for a DHCP assigned address will be reserved in the event that a node looses contact with the rest of the cluster.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-nl` | `--network-lease-time` | `QUANTUM_NETWORK_LEASE_TIME` | `network-lease-time` | `"48h"` |
