@@ -131,79 +131,72 @@ A comma delimited list of plugins to enable within `quantum`.
 ### Datastore
 The datastore configuration options manage how `quantum` interacts with the key/value datastore.
 
-### Datastore Prefix
+#### Datastore Prefix
 The prefix to use within the key/value datastore. This can be used to split up multiple networks running on the same datastore, and/or separate `quantum` configuration from other data stored within the datastore.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-pr` | `--datastore-prefix` | `QUANTUM_DATASTORE_PREFIX` | `datastore-prefix` | `"quantum"` |
 
-### Sync Interval
+#### Datastore Sync Interval
 The interval at which to resynchronize with the backend.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--sync-interval` | `QUANTUM_SYNC_INTERVAL` | `sync-interval` | `30s` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-si` | `--datastore-sync-interval` | `QUANTUM_DATASTORE_SYNC_INTERVAL` | `datastore-sync-interval` | `60s` |
 
-### Refresh Interval
+#### Datastore Refresh Interval
 The interval at which to refresh the TTL on the local mapping.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--refresh-interval` | `QUANTUM_REFRESH_INTERVAL` | `refresh-interval` | `60s` |
-
-### TLS Client Certificate
-The TLS client certificate file to use for client verification by the backend datastore.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--tls-cert` | `QUANTUM_TLS_CERT` | `tls-cert` | `""` |
-
-### TLS Client Key
-The TLS client key file to use for client verification by the backend datastore.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--tls-key` | `QUANTUM_TLS_KEY` | `tls-key` | `""` |
-
-### TLS CA Certificate
-The TLS ca certificate file to use for backend datastore verification by the client.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--tls-ca-cert` | `QUANTUM_TLS_CA_CERT` | `tls-ca-cert` | `""` |
-
-### TLS Skip Verification
-Disable TLS verification of the backend datastore.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--tls-skip-verify` | `QUANTUM_TLS_SKIP_VERIFY` | `tls-skip-verify` | `false` |
-
-### Datastore
-The datastore type for `quantum` to use.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--datastore` | `QUANTUM_DATASTORE` | `datastore` | `"etcd"` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-ri` | `--datastore-refresh-interval` | `QUANTUM_DATASTORE_REFRESH_INTERVAL` | `datastore-refresh-interval` | `120s` |
 
 ### Datastore Endpoints
 The datastore endpoints for `quantum` to use, in order to communicate with the configured backend type. This can be a comma delimited list of endpoints in the cluster.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--endpoints` | `QUANTUM_ENDPOINTS` | `endpoints` | `"127.0.0.1:2379"` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-e` | `--datastore-endpoints` | `QUANTUM_DATASTORE_ENDPOINTS` | `datastore-endpoints` | `"127.0.0.1:2379"` |
 
-### Datastore Username
+#### Datastore Username
 The datastore username to use to authenticate with the backend.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--username` | `QUANTUM_USERNAME` | `username` | `""` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-u` | `--datastore-username` | `QUANTUM_DATASTORE_USERNAME` | `datastore-username` | `""` |
 
-### Datastore Password
+#### Datastore Password
 The datastore password to use to authenticate with the backend.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--password` | `QUANTUM_PASSWORD` | `password` | `""` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-pw` | `--datastore-password` | `QUANTUM_DATASTORE_PASSWORD` | `datastore-password` | `""` |
+
+#### Datastore TLS Skip Verification
+Disable TLS verification of the backend datastore.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-tsv` | `--datastore-tls-skip-verify` | `QUANTUM_DATASTORE_TLS_SKIP_VERIFY` | `datastore-tls-skip-verify` | `false` |
+
+#### Datastore TLS CA Certificate
+The TLS ca certificate file to use for backend datastore verification by the client.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-tca` | `--datastore-tls-ca-cert` | `QUANTUM_DATASTORE_TLS_CA_CERT` | `datastore-tls-ca-cert` | `""` |
+
+#### Datastore TLS Client Certificate
+The TLS client certificate file to use for client verification by the backend datastore.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-tc` | `--datastore-tls-cert` | `QUANTUM_DATASTORE_TLS_CERT` | `datastore-tls-cert` | `""` |
+
+#### Datastore TLS Client Key
+The TLS client key file to use for client verification by the backend datastore.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | `""` |
