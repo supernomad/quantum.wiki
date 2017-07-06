@@ -1,4 +1,4 @@
-## Hierarchy and Precedence 
+## Hierarchy and Precedence
 The precedence of the configuration methods is as follows:
 
 - Cli arguments override their corresponding environment variables, configuration file entries, and defaults
@@ -25,41 +25,41 @@ The naming of the environment variables and configuration file entries are all b
     }
     ```
 
-## Listing of all configuration options  
+## Listing of all configuration options
 ### Configuration File
 The `json` or `yaml` file to load configuration data from.
 
 | cli | environment | config file | default |
 |:---:|:-----------:|:-----------:|:-------:|
-|`--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
+|`-c|--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
 
-### Interface Name
-The name for the TUN interface that `quantum` will create.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--interface-name` | `QUANTUM_INTERFACE_NAME` | `interface-name` | `"quantum%d"` |
-
-### Statistics Window
-The window of time used to calculate bandwidth and packet rates.
+### Device Name
+The name for the local interface that `quantum` will create.
 
 | cli | environment | config file | default |
 |:---:|:-----------:|:-----------:|:-------:|
-| `--stats-window` | `QUANTUM_STATS_WINDOW` | `stats-window` | `5s` |
+| `-i|--device-name` | `QUANTUM_DEVICE_NAME` | `device-name` | `"quantum%d"` |
+
+### Workers
+The number of worker threads to start within `quantum`.
+
+| cli | environment | config file | default |
+|:---:|:-----------:|:-----------:|:-------:|
+| `-n|--workers` | `QUANTUM_WORKERS` | `workers` | `{number of cores}` |
 
 ### Private IP
 The static private ip address of this node, if this is not specified DHCP will be used to assign a private ip dynamically on startup.
 
 | cli | environment | config file | default |
 |:---:|:-----------:|:-----------:|:-------:|
-| `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `""` |
+| `-ip|--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `""` |
 
-### Public IP
-The public ip address of this node, if this is not specified `quantum` will use the ip address on this node responsible for handling internet bound traffic.
+### Listen IP
+The ip address of this node that `quantum` will listen for remote packets on, if this is not specified `quantum` will use the ip address on this node responsible for handling internet bound traffic.
 
 | cli | environment | config file | default |
 |:---:|:-----------:|:-----------:|:-------:|
-| `--public-ip` | `QUANTUM_PUBLIC_IP` | `public-ip` | `""` |
+| `-lip|--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `""` |
 
 ### Listen Address
 The listen address to use for the udp socket that `quantum` relies on for receiving forwarded packets.
