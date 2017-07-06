@@ -29,57 +29,78 @@ The naming of the environment variables and configuration file entries are all b
 ### Configuration File
 The `json` or `yaml` file to load configuration data from.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-|`-c|--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+|`-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
 
 ### Device Name
 The name for the local interface that `quantum` will create.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-i|--device-name` | `QUANTUM_DEVICE_NAME` | `device-name` | `"quantum%d"` |
 
 ### Workers
 The number of worker threads to start within `quantum`.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `-n|--workers` | `QUANTUM_WORKERS` | `workers` | `{number of cores}` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-n` | `--workers` | `QUANTUM_WORKERS` | `workers` | `{number of cores}` |
 
 ### Private IP
 The static private ip address of this node, if this is not specified DHCP will be used to assign a private ip dynamically on startup.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `-ip|--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `""` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-ip` | `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `""` |
 
 ### Listen IP
-The ip address of this node that `quantum` will listen for remote packets on, if this is not specified `quantum` will use the ip address on this node responsible for handling internet bound traffic.
+The ip address of this node that `quantum` will listen on for remote packets, if this is not specified `quantum` will use the ip address on this node responsible for handling internet bound traffic.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `-lip|--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `""` |
-
-### Listen Address
-The listen address to use for the udp socket that `quantum` relies on for receiving forwarded packets.
-
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--listen-address` | `QUANTUM_LISTEN_ADDRESS` | `listen-address` | `"0.0.0.0"` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-lip` | `--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `""` |
 
 ### Listen Port
-The udp port to use for the udp socket that `quantum` relies on for receiving forwarded packets.
+The port that `quantum` will listen on for remote packets.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--listen-port` | `QUANTUM_LISTEN_PORT` | `listen-port` | `1099` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-p` | `--listen-port` | `QUANTUM_LISTEN_PORT` | `listen-port` | `1099` |
+
+### Public IPv4 Address
+The public IPv4 address to advertise to the `quantum` cluster, if this is not specified `quantum` will use the ip address on this node responsible for handling IPv4 internet bound traffic.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-4` | `--public-v4` | `QUANTUM_PUBLIC_V4` | `public-v4` | `""` |
+
+### Disable IPv4
+Disable public IPv4 networking within `quantum`, if this is specified `-4|--public-v4` is ignored and the local node will not be able to communicate over IPv4 networking channels.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-d4` | `--disable-v4` | `QUANTUM_DISABLE_V4` | `disable-v4` | `false` |
+
+### Public IPv6 Address
+The public IPv6 address to advertise to the `quantum` cluster, if this is not specified `quantum` will use the ip address on this node responsible for handling IPv6 internet bound traffic.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-6` | `--public-v6` | `QUANTUM_PUBLIC_V4` | `public-v6` | `""` |
+
+### Disable IPv6
+Disable public IPv6 networking within `quantum`, if this is specified `-6|--public-v6` is ignored and the local node will not be able to communicate over IPv6 networking channels.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-d6` | `--disable-v6` | `QUANTUM_DISABLE_V4` | `disable-v6` | `false` |
 
 ### Prefix
 The prefix to use with in the backend datastore. This can be used to split up multiple networks running on the same datastore.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `--prefix` | `QUANTUM_PREFIX` | `prefix` | `"quantum"` |
 
 ### Data Directory
