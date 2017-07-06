@@ -26,89 +26,117 @@ The naming of the environment variables and configuration file entries are all b
     ```
 
 ## Listing of all configuration options
-### Configuration File
+There a few catagories of configuration within `quantum` general, datastore, dtls, stats, and network.
+
+### General
+The general configuration options manage the different low level operating semantics of `quantum`. These include options like networking configuration and plugins to enable.
+
+#### Configuration File
 The `json` or `yaml` file to load configuration data from.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
-|`-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
+| `-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
 
-### Device Name
+#### Device Name
 The name for the local interface that `quantum` will create.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-i|--device-name` | `QUANTUM_DEVICE_NAME` | `device-name` | `"quantum%d"` |
+| `-i` | `--device-name` | `QUANTUM_DEVICE_NAME` | `device-name` | `"quantum%d"` |
 
-### Workers
+#### Workers
 The number of worker threads to start within `quantum`.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-n` | `--workers` | `QUANTUM_WORKERS` | `workers` | `{number of cores}` |
 
-### Private IP
+#### Private IP
 The static private ip address of this node, if this is not specified DHCP will be used to assign a private ip dynamically on startup.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-ip` | `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `""` |
 
-### Listen IP
+#### Listen IP
 The ip address of this node that `quantum` will listen on for remote packets, if this is not specified `quantum` will use the ip address on this node responsible for handling internet bound traffic.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-lip` | `--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `""` |
 
-### Listen Port
+#### Listen Port
 The port that `quantum` will listen on for remote packets.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-p` | `--listen-port` | `QUANTUM_LISTEN_PORT` | `listen-port` | `1099` |
 
-### Public IPv4 Address
+#### Public IPv4 Address
 The public IPv4 address to advertise to the `quantum` cluster, if this is not specified `quantum` will use the ip address on this node responsible for handling IPv4 internet bound traffic.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-4` | `--public-v4` | `QUANTUM_PUBLIC_V4` | `public-v4` | `""` |
 
-### Disable IPv4
+#### Disable IPv4
 Disable public IPv4 networking within `quantum`, if this is specified `-4|--public-v4` is ignored and the local node will not be able to communicate over IPv4 networking channels.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-d4` | `--disable-v4` | `QUANTUM_DISABLE_V4` | `disable-v4` | `false` |
 
-### Public IPv6 Address
+#### Public IPv6 Address
 The public IPv6 address to advertise to the `quantum` cluster, if this is not specified `quantum` will use the ip address on this node responsible for handling IPv6 internet bound traffic.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-6` | `--public-v6` | `QUANTUM_PUBLIC_V4` | `public-v6` | `""` |
 
-### Disable IPv6
+#### Disable IPv6
 Disable public IPv6 networking within `quantum`, if this is specified `-6|--public-v6` is ignored and the local node will not be able to communicate over IPv6 networking channels.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `-d6` | `--disable-v6` | `QUANTUM_DISABLE_V4` | `disable-v6` | `false` |
 
-### Prefix
-The prefix to use with in the backend datastore. This can be used to split up multiple networks running on the same datastore.
+#### Data Directory
+The directory for `quantum` to use to store machine specific data and configuration.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `--prefix` | `QUANTUM_PREFIX` | `prefix` | `"quantum"` |
+| `-d` | `--data-dir` | `QUANTUM_DATA_DIR` | `data-dir` | `"/var/lib/quantum"` |
 
-### Data Directory
-The directory for `quantum` to use to store machine specific data and configuration.
+#### PID File
+The file path for `quantum` to write PID information to.
 
-| cli | environment | config file | default |
-|:---:|:-----------:|:-----------:|:-------:|
-| `--data-dir` | `QUANTUM_DATA_DIR` | `data-dir` | `"/var/lib/quantum"` |
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-pf` | `--pid-file` | `QUANTUM_PID_FILE` | `pid-file` | `"/var/run/quantum.pid"` |
+
+#### Plugins
+A comma delimited list of plugins to enable within `quantum`.
+
+##### Available plugins
+- encryption
+  - Encrypt incoming and outgoing packets.
+- compression
+  - Compress incoming and outgoing packets.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-x` | `--plugins` | `QUANTUM_PLUGINS` | `plugins` | `""` |
+
+### Datastore
+The datastore configuration options manage how `quantum` interacts with the key/value datastore.
+
+### Datastore Prefix
+The prefix to use within the key/value datastore. This can be used to split up multiple networks running on the same datastore, and/or separate `quantum` configuration from other data stored within the datastore.
+
+| cli short | cli long | environment | config file | default |
+|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `-pr` | `--datastore-prefix` | `QUANTUM_DATASTORE_PREFIX` | `datastore-prefix` | `"quantum"` |
 
 ### Sync Interval
 The interval at which to resynchronize with the backend.
