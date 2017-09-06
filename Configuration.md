@@ -28,267 +28,310 @@ The naming of the environment variables and configuration file entries are all b
 ## Listing of all configuration options
 There a few catagories of configuration within `quantum` general, datastore, dtls, stats, and network.
 
-### General
-The general configuration options manage the different low level operating semantics of `quantum`. These include options like networking configuration and plugins to enable.
+###Basic
 
 #### Configuration File
-The `json` or `yaml` file to load configuration data from.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `""` |
+The configuration file to use to configure quantum.
 
-#### Device Name
-The name for the local interface that `quantum` will create.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-i` | `--device-name` | `QUANTUM_DEVICE_NAME` | `device-name` | `"quantum%d"` |
+#### Quantum Device Name
+
+The name to give the TUN device quantum uses, append '%d' to have auto incrementing names.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-i` | `--device-name` | `QUANTUM_DEVICE_NAME` | `device-name` | `quantum%d` |
 
 #### Workers
-The number of worker threads to start within `quantum`.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-n` | `--workers` | `QUANTUM_WORKERS` | `workers` | `{number of cores}` |
+The number of quantum workers to use, set to 0 for a worker per available cpu core.
 
-#### Private IP
-The static private ip address of this node, if this is not specified DHCP will be used to assign a private ip dynamically on startup.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `int` | `-n` | `--workers` | `QUANTUM_WORKERS` | `workers` | `0` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-ip` | `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `""` |
+#### Private Quantum IP
 
-#### Listen IP
-The ip address of this node that `quantum` will listen on for remote packets, if this is not specified `quantum` will use the ip address on this node responsible for handling internet bound traffic.
+The private ip address to assign this quantum instance.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-lip` | `--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `""` |
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `ip` | `-ip` | `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `` |
+
+#### Listen Address
+
+The local server ip to listen on, leave blank of automatic association.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `ip` | `-lip` | `--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `` |
 
 #### Listen Port
-The port that `quantum` will listen on for remote packets.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-p` | `--listen-port` | `QUANTUM_LISTEN_PORT` | `listen-port` | `1099` |
+The local server port to listen on.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `int` | `-p` | `--listen-port` | `QUANTUM_LISTEN_PORT` | `listen-port` | `1099` |
+
+#### Floating IP List
+
+The list of floating ip's for this node to participate in failover with.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `ip-list` | `-fips` | `--floating-ips` | `QUANTUM_FLOATING_IPS` | `floating-ips` | `` |
 
 #### Public IPv4 Address
-The public IPv4 address to advertise to the `quantum` cluster, if this is not specified `quantum` will use the ip address on this node responsible for handling IPv4 internet bound traffic.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-4` | `--public-v4` | `QUANTUM_PUBLIC_V4` | `public-v4` | `""` |
+The public ipv4 address to associate with this quantum instance, leave blank for automatic association.
 
-#### Disable IPv4
-Disable public IPv4 networking within `quantum`, if this is specified `-4|--public-v4` is ignored and the local node will not be able to communicate over IPv4 networking channels.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `ip` | `-4` | `--public-v4` | `QUANTUM_PUBLIC_V4` | `public-v4` | `` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-d4` | `--disable-v4` | `QUANTUM_DISABLE_V4` | `disable-v4` | `false` |
+#### Disable Public IPv4
+
+Whether or not to disable public ipv4 auto addressing. Use this if you know the server doesn't have public ipv4 addressing.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `bool` | `-d4` | `--disable-v4` | `QUANTUM_DISABLE_V4` | `disable-v4` | `false` |
 
 #### Public IPv6 Address
-The public IPv6 address to advertise to the `quantum` cluster, if this is not specified `quantum` will use the ip address on this node responsible for handling IPv6 internet bound traffic.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-6` | `--public-v6` | `QUANTUM_PUBLIC_V4` | `public-v6` | `""` |
+The public ipv6 address to associate with this quantum instance, leave blank for automatic association.
 
-#### Disable IPv6
-Disable public IPv6 networking within `quantum`, if this is specified `-6|--public-v6` is ignored and the local node will not be able to communicate over IPv6 networking channels.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `ip` | `-6` | `--public-v6` | `QUANTUM_PUBLIC_V6` | `public-v6` | `` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-d6` | `--disable-v6` | `QUANTUM_DISABLE_V4` | `disable-v6` | `false` |
+#### Disable Public IPv6
+
+Whether or not to disable public ipv6 auto addressing. Use this if you know the server doesn't have public ipv6 addressing.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `bool` | `-d6` | `--disable-v6` | `QUANTUM_DISABLE_V6` | `disable-v6` | `false` |
 
 #### Data Directory
-The directory for `quantum` to use to store machine specific data and configuration.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-d` | `--data-dir` | `QUANTUM_DATA_DIR` | `data-dir` | `"/var/lib/quantum"` |
+The directory to store local quantum state to.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-d` | `--data-dir` | `QUANTUM_DATA_DIR` | `data-dir` | `/var/lib/quantum` |
 
 #### PID File
-The file path for `quantum` to write PID information to.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-pf` | `--pid-file` | `QUANTUM_PID_FILE` | `pid-file` | `"/var/run/quantum.pid"` |
+The pid file to use for tracking rolling restarts.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-pf` | `--pid-file` | `QUANTUM_PID_FILE` | `pid-file` | `/var/run/quantum.pid` |
+
+###Plugins
 
 #### Plugins
-A comma delimited list of plugins to enable within `quantum`.
 
-##### Available plugins
-- encryption
-  - Encrypt incoming and outgoing packets.
-- compression
-  - Compress incoming and outgoing packets.
+The plugins supported by this node.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-x` | `--plugins` | `QUANTUM_PLUGINS` | `plugins` | `""` |
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `list` | `-x` | `--plugins` | `QUANTUM_PLUGINS` | `plugins` | `` |
 
-### Datastore
-The datastore configuration options manage how `quantum` interacts with the key/value datastore.
+###Datastore
 
 #### Datastore Prefix
-The prefix to use within the key/value datastore. This can be used to split up multiple networks running on the same datastore, and/or separate `quantum` configuration from other data stored within the datastore.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-pr` | `--datastore-prefix` | `QUANTUM_DATASTORE_PREFIX` | `datastore-prefix` | `"quantum"` |
+The prefix to store quantum configuration data under in the key/value datastore.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-pr` | `--datastore-prefix` | `QUANTUM_DATASTORE_PREFIX` | `datastore-prefix` | `quantum` |
 
 #### Datastore Sync Interval
-The interval at which to resynchronize with the backend.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-si` | `--datastore-sync-interval` | `QUANTUM_DATASTORE_SYNC_INTERVAL` | `datastore-sync-interval` | `60s` |
+The interval of full datastore syncs.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `duration` | `-si` | `--datastore-sync-interval` | `QUANTUM_DATASTORE_SYNC_INTERVAL` | `datastore-sync-interval` | `60s` |
 
 #### Datastore Refresh Interval
-The interval at which to refresh the TTL on the local mapping.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-ri` | `--datastore-refresh-interval` | `QUANTUM_DATASTORE_REFRESH_INTERVAL` | `datastore-refresh-interval` | `120s` |
+The interval of dhcp lease refreshes with the datastore.
 
-### Datastore Endpoints
-The datastore endpoints for `quantum` to use, in order to communicate with the configured backend type. This can be a comma delimited list of endpoints in the cluster.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `duration` | `-ri` | `--datastore-refresh-interval` | `QUANTUM_DATASTORE_REFRESH_INTERVAL` | `datastore-refresh-interval` | `120s` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-e` | `--datastore-endpoints` | `QUANTUM_DATASTORE_ENDPOINTS` | `datastore-endpoints` | `"127.0.0.1:2379"` |
+#### Datastore Floating IP TTL
+
+The ttl to use for floating ip addresses.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `duration` | `-fttl` | `--datastore-floating-ip-ttl` | `QUANTUM_DATASTORE_FLOATING_IP_TTL` | `datastore-floating-ip-ttl` | `10s` |
+
+#### Datastore Endpoints
+
+A comma delimited list of key/value datastore endpoints, in 'IPADDR:PORT' syntax.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `list` | `-e` | `--datastore-endpoints` | `QUANTUM_DATASTORE_ENDPOINTS` | `datastore-endpoints` | `127.0.0.1:2379` |
 
 #### Datastore Username
-The datastore username to use to authenticate with the backend.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-u` | `--datastore-username` | `QUANTUM_DATASTORE_USERNAME` | `datastore-username` | `""` |
+The username to use for authentication with the datastore.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-u` | `--datastore-username` | `QUANTUM_DATASTORE_USERNAME` | `datastore-username` | `` |
 
 #### Datastore Password
-The datastore password to use to authenticate with the backend.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-pw` | `--datastore-password` | `QUANTUM_DATASTORE_PASSWORD` | `datastore-password` | `""` |
+The password to use for authentication with the datastore.
 
-#### Datastore TLS Skip Verification
-Disable TLS verification of the backend datastore.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-pw` | `--datastore-password` | `QUANTUM_DATASTORE_PASSWORD` | `datastore-password` | `` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-tsv` | `--datastore-tls-skip-verify` | `QUANTUM_DATASTORE_TLS_SKIP_VERIFY` | `datastore-tls-skip-verify` | `false` |
+#### Datastore TLS Skip Verify
+
+Whether or not to authenticate the TLS certificates of the key/value datastore.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `bool` | `-tsv` | `--datastore-tls-skip-verify` | `QUANTUM_DATASTORE_TLS_SKIP_VERIFY` | `datastore-tls-skip-verify` | `false` |
 
 #### Datastore TLS CA Certificate
-The TLS ca certificate file to use for backend datastore verification by the client.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-tca` | `--datastore-tls-ca-cert` | `QUANTUM_DATASTORE_TLS_CA_CERT` | `datastore-tls-ca-cert` | `""` |
+The TLS CA certificate to authenticate the TLS certificates of the key/value datastore certificates.
 
-#### Datastore TLS Client Certificate
-The TLS client certificate file to use for client verification by the backend datastore.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-tca` | `--datastore-tls-ca-cert` | `QUANTUM_DATASTORE_TLS_CA_CERT` | `datastore-tls-ca-cert` | `` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-tc` | `--datastore-tls-cert` | `QUANTUM_DATASTORE_TLS_CERT` | `datastore-tls-cert` | `""` |
+#### Datastore TLS Certificate
 
-#### Datastore TLS Client Key
-The TLS client key file to use for client verification by the backend datastore.
+The TLS client certificate to use to authenticate with the key/value datastore.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | `""` |
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-tc` | `--datastore-tls-cert` | `QUANTUM_DATASTORE_TLS_CERT` | `datastore-tls-cert` | `` |
 
-### DTLS
-The dtls configuration options manage how `quantum` interacts with the rest of the cluster when using the dtls backend network.
+#### Datastore TLS Key
 
-#### DTLS Skip Verification
-Disable DTLS verification of remote nodes in the `quantum` cluster.
+The TLS client key to use to authenticate with the key/value datastore.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-dtsv` | `--dtls-skip-verify` | `QUANTUM_DTLS_SKIP_VERIFY` | `dtls-skip-verify` | `false` |
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | `` |
+
+###DTLS
+
+#### DTLS Skip Verify
+
+Whether or not to authenticate the DTLS certificates when using the DTLS backend.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `bool` | `-dtsv` | `--dtls-skip-verify` | `QUANTUM_DTLS_SKIP_VERIFY` | `dtls-skip-verify` | `false` |
 
 #### DTLS CA Certificate
-The DTLS ca certificate file to use for verification of remote nodes in the `quantum` cluster.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-dtca` | `--dtls-ca-cert` | `QUANTUM_DTLS_CA_CERT` | `dtls-ca-cert` | `""` |
+The DTLS CA certificate to authenticate the DTLS certificates when using the DTLS backend.
 
-#### DTLS Client Certificate
-The DTLS client certificate file to use for verification by the remote nodes in the `quantum` cluster.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-dtca` | `--dtls-ca-cert` | `QUANTUM_DTLS_CA_CERT` | `dtls-ca-cert` | `` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-dtc` | `--dtls-cert` | `QUANTUM_DTLS_CERT` | `dtls-cert` | `""` |
+#### DTLS Certificate
 
-#### DTLS Client Key
-The DTLS client key file to use for verification by the remote nodes in the `quantum` cluster.
+The DTLS client certificate to use to authenticate when using the DTLS backend.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-dtk` | `--dtls-key` | `QUANTUM_DTLS_KEY` | `dtls-key` | `""` |
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-dtc` | `--dtls-cert` | `QUANTUM_DTLS_CERT` | `dtls-cert` | `` |
 
-### Stats
-The stats configuration options manage how `quantum` exposes its internal metrics for consumption via the built in rest api.
+#### DTLS Key
+
+The DTLS client key to use to authenticate when using the DTLS backend.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-dtk` | `--dtls-key` | `QUANTUM_DTLS_KEY` | `dtls-key` | `` |
+
+###Stats
 
 #### Stats Route
-The rest api route to expose the internal metrics on.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-sr` | `--stats-route` | `QUANTUM_STATS_ROUTE` | `stats-route` | `"/stats"` |
+The api route to serve statistics data from.
 
-#### Stats Address
-The rest api route to expose the internal metrics on.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-sr` | `--stats-route` | `QUANTUM_STATS_ROUTE` | `stats-route` | `/stats` |
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-sa` | `--stats-address` | `QUANTUM_STATS_ADDRESS` | `stats-address` | `"0.0.0.0"` |
+#### Stats Listen Address
 
-#### Stats Port
-The rest api route to expose the internal metrics on.
+The api server address.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-sp` | `--stats-port` | `QUANTUM_STATS_PORT` | `stats-port` | `1099` |
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-sa` | `--stats-address` | `QUANTUM_STATS_ADDRESS` | `stats-address` | `0.0.0.0` |
 
-### Network
-The network configuration options manage how the initial `quantum` cluster is configured. These options are ignored after the first instance is started within a cluster, and the values are stored within the key/value datastore.
+#### Stats Listen Port
+
+The api server port.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `int` | `-sp` | `--stats-port` | `QUANTUM_STATS_PORT` | `stats-port` | `1099` |
+
+###Network
 
 #### Network Subnet
-The network subnet, CIDR notation, to use for all of the nodes within the `quantum` cluster.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-nw` | `--network` | `QUANTUM_NETWORK` | `network` | `10.99.0.0/16` |
+The network, in CIDR notation, to use for the entire quantum cluster.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-nw` | `--network` | `QUANTUM_NETWORK` | `network` | `10.99.0.0/16` |
 
 #### Network Static Range
-The network subnet, CIDR notation, for `quantum` to ignore when setting DHCP assigned addresses. This should be set to a range that will encapsulate all nodes with a statically defined `quantum` IP address.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-nr` | `--network-static-range` | `QUANTUM_NETWORK_STATIC_RANGE` | `network-static-range` | `10.99.0.0/23` |
+The reserved subnet, in CIDR notation, within the network to use for static ip address assignments.
 
-#### Network Backend
-The network backend for the cluster to use for communication over the WAN.
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-nsr` | `--network-static-range` | `QUANTUM_NETWORK_STATIC_RANGE` | `network-static-range` | `10.99.0.0/23` |
 
-##### Available backends
-- udp
-  - A standard UDP based backend.
-- dtls
-  - A OpenSSL based DTLS encrypted backend.
+#### Network Floating Range
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-nb` | `--network-backend` | `QUANTUM_NETWORK_BACKEND` | `network-backend` | `"udp"` |
+The reserved subnet, in CIDR notation, within the network to use for floating ip address assignments.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-nfr` | `--network-floating-range` | `QUANTUM_NETWORK_FLOATING_RANGE` | `network-floating-range` | `10.99.2.0/23` |
+
+#### Network Backend Type
+
+The network backend to set in the datastore, if nothing already exists in the network configuration.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `string` | `-nb` | `--network-backend` | `QUANTUM_NETWORK_BACKEND` | `network-backend` | `udp` |
 
 #### Network Lease Time
-The amount of time for a DHCP assigned address will be reserved in the event that a node looses contact with the rest of the cluster.
 
-| cli short | cli long | environment | config file | default |
-|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-nl` | `--network-lease-time` | `QUANTUM_NETWORK_LEASE_TIME` | `network-lease-time` | `"48h"` |
+The lease time for DHCP assigned addresses within the quantum cluster.
+
+| type | cli short | cli long | environment | config file | default |
+|:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
+| `duration` | `-nlt` | `--network-lease-time` | `QUANTUM_NETWORK_LEASE_TIME` | `network-lease-time` | `48h` |
