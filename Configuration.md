@@ -38,7 +38,7 @@ The configuration file to use to configure quantum.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | `` |
+| `string` | `-c` | `--conf-file` | `QUANTUM_CONF_FILE` | `conf-file` | ` ` |
 
 #### Quantum Device Name
 
@@ -62,7 +62,7 @@ The private ip address to assign this quantum instance.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `ip` | `-ip` | `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | `` |
+| `ip` | `-ip` | `--private-ip` | `QUANTUM_PRIVATE_IP` | `private-ip` | ` ` |
 
 #### Listen Address
 
@@ -70,7 +70,7 @@ The local server ip to listen on, leave blank of automatic association.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `ip` | `-lip` | `--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | `` |
+| `ip` | `-lip` | `--listen-ip` | `QUANTUM_LISTEN_IP` | `listen-ip` | ` ` |
 
 #### Listen Port
 
@@ -86,7 +86,7 @@ The list of floating ip's for this node to participate in failover with.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `ip-list` | `-fips` | `--floating-ips` | `QUANTUM_FLOATING_IPS` | `floating-ips` | `` |
+| `ip-list` | `-fips` | `--floating-ips` | `QUANTUM_FLOATING_IPS` | `floating-ips` | ` ` |
 
 #### Public IPv4 Address
 
@@ -94,7 +94,7 @@ The public ipv4 address to associate with this quantum instance, leave blank for
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `ip` | `-4` | `--public-v4` | `QUANTUM_PUBLIC_V4` | `public-v4` | `` |
+| `ip` | `-4` | `--public-v4` | `QUANTUM_PUBLIC_V4` | `public-v4` | ` ` |
 
 #### Disable Public IPv4
 
@@ -110,7 +110,7 @@ The public ipv6 address to associate with this quantum instance, leave blank for
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `ip` | `-6` | `--public-v6` | `QUANTUM_PUBLIC_V6` | `public-v6` | `` |
+| `ip` | `-6` | `--public-v6` | `QUANTUM_PUBLIC_V6` | `public-v6` | ` ` |
 
 #### Disable Public IPv6
 
@@ -144,7 +144,7 @@ The plugins supported by this node.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `list` | `-x` | `--plugins` | `QUANTUM_PLUGINS` | `plugins` | `` |
+| `list` | `-x` | `--plugins` | `QUANTUM_PLUGINS` | `plugins` | ` ` |
 
 ### Datastore
 
@@ -196,7 +196,7 @@ The username to use for authentication with the datastore.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-u` | `--datastore-username` | `QUANTUM_DATASTORE_USERNAME` | `datastore-username` | `` |
+| `string` | `-u` | `--datastore-username` | `QUANTUM_DATASTORE_USERNAME` | `datastore-username` | ` ` |
 
 #### Datastore Password
 
@@ -204,7 +204,7 @@ The password to use for authentication with the datastore.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-pw` | `--datastore-password` | `QUANTUM_DATASTORE_PASSWORD` | `datastore-password` | `` |
+| `string` | `-pw` | `--datastore-password` | `QUANTUM_DATASTORE_PASSWORD` | `datastore-password` | ` ` |
 
 #### Datastore TLS Skip Verify
 
@@ -220,7 +220,7 @@ The TLS CA certificate to authenticate the TLS certificates of the key/value dat
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-tca` | `--datastore-tls-ca-cert` | `QUANTUM_DATASTORE_TLS_CA_CERT` | `datastore-tls-ca-cert` | `` |
+| `string` | `-tca` | `--datastore-tls-ca-cert` | `QUANTUM_DATASTORE_TLS_CA_CERT` | `datastore-tls-ca-cert` | ` ` |
 
 #### Datastore TLS Certificate
 
@@ -228,7 +228,7 @@ The TLS client certificate to use to authenticate with the key/value datastore.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-tc` | `--datastore-tls-cert` | `QUANTUM_DATASTORE_TLS_CERT` | `datastore-tls-cert` | `` |
+| `string` | `-tc` | `--datastore-tls-cert` | `QUANTUM_DATASTORE_TLS_CERT` | `datastore-tls-cert` | ` ` |
 
 #### Datastore TLS Key
 
@@ -236,7 +236,7 @@ The TLS client key to use to authenticate with the key/value datastore.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | `` |
+| `string` | `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | ` ` |
 
 ### DTLS
 
@@ -256,7 +256,7 @@ The DTLS CA certificate to authenticate the DTLS certificates when using the DTL
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-dtca` | `--dtls-ca-cert` | `QUANTUM_DTLS_CA_CERT` | `dtls-ca-cert` | `` |
+| `string` | `-dtca` | `--dtls-ca-cert` | `QUANTUM_DTLS_CA_CERT` | `dtls-ca-cert` | ` ` |
 
 #### DTLS Certificate
 
@@ -264,7 +264,7 @@ The DTLS client certificate to use to authenticate when using the DTLS backend.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-dtc` | `--dtls-cert` | `QUANTUM_DTLS_CERT` | `dtls-cert` | `` |
+| `string` | `-dtc` | `--dtls-cert` | `QUANTUM_DTLS_CERT` | `dtls-cert` | ` ` |
 
 #### DTLS Key
 
@@ -272,7 +272,7 @@ The DTLS client key to use to authenticate when using the DTLS backend.
 
 | type | cli short | cli long | environment | config file | default |
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `string` | `-dtk` | `--dtls-key` | `QUANTUM_DTLS_KEY` | `dtls-key` | `` |
+| `string` | `-dtk` | `--dtls-key` | `QUANTUM_DTLS_KEY` | `dtls-key` | ` ` |
 
 ### Stats
 
