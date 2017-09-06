@@ -186,7 +186,7 @@ The prefix to store quantum configuration data under in the key/value datastore.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-pr` | `--datastore-prefix` | `QUANTUM_DATASTORE_PREFIX` | `datastore-prefix` | `quantum` |
+| ``-pr`` | ``--datastore-prefix`` | ``QUANTUM_DATASTORE_PREFIX`` | ``datastore-prefix`` | ``quantum`` |
 
 #### Datastore Sync Interval
 
@@ -206,7 +206,7 @@ The interval of dhcp lease refreshes with the datastore.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-ri` | `--datastore-refresh-interval` | `QUANTUM_DATASTORE_REFRESH_INTERVAL` | `datastore-refresh-interval` | `120s` |
+| ``-ri`` | ``--datastore-refresh-interval`` | ``QUANTUM_DATASTORE_REFRESH_INTERVAL`` | ``datastore-refresh-interval`` | ``120s`` |
 
 #### Datastore Floating IP TTL
 
@@ -216,7 +216,7 @@ The ttl to use for floating ip addresses.
 
 | cli short | cli long | environment | config file | default |
 |:---------:|:--------:|:-----------:|:-----------:|:-------:|
-| `-fttl` | `--datastore-floating-ip-ttl` | `QUANTUM_DATASTORE_FLOATING_IP_TTL` | `datastore-floating-ip-ttl` | `10s` |
+| ``-fttl`` | ``--datastore-floating-ip-ttl`` | ``QUANTUM_DATASTORE_FLOATING_IP_TTL`` | ``datastore-floating-ip-ttl`` | ``10s`` |
 
 #### Datastore Endpoints
 
