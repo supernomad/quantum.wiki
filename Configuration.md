@@ -28,7 +28,9 @@ The naming of the environment variables and configuration file entries are all b
 ## Listing of all configuration options
 There a few catagories of configuration within `quantum` general, datastore, dtls, stats, and network.
 
-###Basic
+### Basic
+
+The general configuration options manage the different low level operating semantics of quantum. These include options like networking configuration and plugins to enable.
 
 #### Configuration File
 
@@ -134,7 +136,7 @@ The pid file to use for tracking rolling restarts.
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `string` | `-pf` | `--pid-file` | `QUANTUM_PID_FILE` | `pid-file` | `/var/run/quantum.pid` |
 
-###Plugins
+### Plugins
 
 #### Plugins
 
@@ -144,7 +146,9 @@ The plugins supported by this node.
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `list` | `-x` | `--plugins` | `QUANTUM_PLUGINS` | `plugins` | `` |
 
-###Datastore
+### Datastore
+
+The datastore configuration options manage how quantum interacts with the key/value datastore.
 
 #### Datastore Prefix
 
@@ -234,7 +238,9 @@ The TLS client key to use to authenticate with the key/value datastore.
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `string` | `-tk` | `--datastore-tls-key` | `QUANTUM_DATASTORE_TLS_KEY` | `datastore-tls-key` | `` |
 
-###DTLS
+### DTLS
+
+The dtls configuration options manage how quantum interacts with the rest of the cluster when using the dtls network backend.
 
 #### DTLS Skip Verify
 
@@ -268,7 +274,9 @@ The DTLS client key to use to authenticate when using the DTLS backend.
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `string` | `-dtk` | `--dtls-key` | `QUANTUM_DTLS_KEY` | `dtls-key` | `` |
 
-###Stats
+### Stats
+
+The stats configuration options manage how quantum exposes its internal metrics for consumption via the built in rest api.
 
 #### Stats Route
 
@@ -294,7 +302,9 @@ The api server port.
 |:----:|:---------:|:--------:|:-----------:|:-----------:|:-------:|
 | `int` | `-sp` | `--stats-port` | `QUANTUM_STATS_PORT` | `stats-port` | `1099` |
 
-###Network
+### Network
+
+The network configuration options manage how the initial quantum cluster is configured. These options are ignored after the first instance is started within a cluster, and the values are stored within the key/value datastore.
 
 #### Network Subnet
 
